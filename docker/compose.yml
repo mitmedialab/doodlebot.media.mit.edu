@@ -40,10 +40,9 @@ services:
     # ${OPENAI_API_KEY:-}). Compose's `environment` overrides `env_file`, so
     # those empty strings would wipe the .env values. `!override` replaces the
     # inherited map so secrets load cleanly from .env (matching `backend`).
-    # STATIC_HOST stays here because config.py's code default omits the
-    # /doodlebot-ai-live path suffix.
-    environment: !override
-      STATIC_HOST: ${STATIC_HOST:-https://mitmedialab.github.io/doodlebot-ai-live}
+    # Drop the base compose's environment: its empty defaults would override
+    # the values from .env (env_file below).
+    environment: !reset {}
     env_file:
       - path: ../.env
         required: false
