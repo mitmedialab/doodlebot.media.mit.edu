@@ -1,7 +1,5 @@
-pending
-sketches
-combined
-presets.json
+data
+v2_data
 # Left by `pip install -e ./release` (see pyproject.toml)
 *.egg-info/
 build/

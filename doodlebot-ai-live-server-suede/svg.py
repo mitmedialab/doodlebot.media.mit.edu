@@ -3,7 +3,7 @@
 Kept from the retired Python vectorizer (``arc_line_vectorization_suede``):
 the vectorizer itself now lives in the ``arcline_vectorize`` Rust extension,
 which renders its own SVGs, but admin-edited commands still need re-rendering
-server-side (see ``v2._render_commands_svg``).
+server-side (see ``drawing._render_commands_svg``).
 
 We simulate the robot to recover the drawn primitives (line segments and
 arcs) in order, then write an SVG with each *drawn* primitive coloured by
@@ -273,4 +273,3 @@ def commands_to_svg(
         with open(output_path, "w") as f:
             f.write(svg)
     return svg
-

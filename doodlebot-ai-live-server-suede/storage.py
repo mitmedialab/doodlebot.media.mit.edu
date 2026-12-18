@@ -1,4 +1,4 @@
-"""S3-backed blob storage for the DoodleBot v2 routes.
+"""S3-backed blob storage for the DoodleBot sketch routes.
 
 Replaces the RESOURCES_DIR / COMBINED_DIR disk trees with an S3 bucket. All
 methods are *synchronous* (boto3 is a blocking HTTP client); call them from

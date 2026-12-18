@@ -1,54 +1,18 @@
 #!/usr/bin/env python3
 """
-Sketch Server
-  /          -> phone drawing/text interface
-  /gallery   -> curator: moderation queue + combine
-  /display   -> big screen: approved sketches only
-  /stream    -> SSE event stream
+Sketch Server: mounts the sketch-flow routes (sketches.py), the robot protocol
+routes (robots.py), and the front-end pages (pages.py).
 """
 
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
+from fastapi import FastAPI
 
-from .config import ADMIN_TOKEN, OPENAI_API_KEY, GEMINI_API_KEY
-from . import (
-    pages,
-    stream,
-    submit,
-    moderation,
-    sketches,
-    models,
-    presets,
-    combine,
-    vectorize,
-    robots,
-    v2,
-)
+from . import pages, robots, sketches
+from .config import ADMIN_TOKEN, PARLEY_API_KEY
 
 app = FastAPI()
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["https://mitmedialab.github.io", "http://localhost:5173"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-for module in (
-    pages,
-    stream,
-    submit,
-    moderation,
-    sketches,
-    models,
-    presets,
-    combine,
-    vectorize,
-    robots,
-    v2,
-):
+for module in (pages, robots, sketches):
     app.include_router(module.router)
 
 
@@ -56,15 +20,12 @@ if __name__ == "__main__":
     print("=" * 60)
     print("  Sketch Server")
     print("=" * 60)
-    print(f"  Draw page    : http://localhost:5000/")
-    print(f"  Gallery page : http://localhost:5000/gallery")
-    print(f"  Display page : http://localhost:5000/display")
+    print("  Server       : http://localhost:5000/")
     if ADMIN_TOKEN == "test":
         print("  ⚠  WARNING: Using default ADMIN_TOKEN!")
     else:
         print(f"  Admin token  : {ADMIN_TOKEN}")
-    print(f"  OpenAI key   : {'set ✓' if OPENAI_API_KEY else 'NOT SET ✗'}")
-    print(f"  Gemini key   : {'set ✓' if GEMINI_API_KEY else 'NOT SET ✗'}")
+    print(f"  Parley key   : {'set ✓' if PARLEY_API_KEY else 'NOT SET ✗'}")
     print("=" * 60)
 
     print()

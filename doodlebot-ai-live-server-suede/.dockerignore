@@ -5,9 +5,7 @@ __pycache__/
 .gitrepo
 
 # Runtime data — provided via volumes, not baked into the image.
-pending/
-sketches/
-combined/
-presets.json
+data/
+v2_data/
 *.egg-info/
 build/

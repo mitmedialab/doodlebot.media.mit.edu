@@ -26,11 +26,11 @@ RUN pip install --no-cache-dir /tmp/deps && rm -rf /tmp/deps
 
 # Copy the application source into the package directory. Copy the whole tree
 # (not just *.py) so any subpackages come along; .dockerignore keeps runtime
-# data (pending/sketches/combined/presets.json) out.
+# data (data/) out.
 COPY . ./server/
 
 # Runtime data/static paths in the code are relative to the CWD
-# (e.g. FileResponse("static/draw.html"), Path("pending")), so run from inside
+# (e.g. Path("static"), Path("data")), so run from inside
 # the package directory.
 WORKDIR /app/server
 

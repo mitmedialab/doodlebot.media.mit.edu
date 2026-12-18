@@ -12,22 +12,14 @@ services:
     environment:
       # API keys and admin token are read from the host environment (see
       # config.py). Defaults apply if unset: ADMIN_TOKEN falls back to "test".
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      PARLEY_API_KEY: ${PARLEY_API_KEY:-}
       ADMIN_TOKEN: ${ADMIN_TOKEN:-test}
       AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
       AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
       AWS_REGION: ${AWS_REGION:-}
       S3_BUCKET: ${S3_BUCKET:-}
-      # Front-end pages are fetched from here and cached in-container on first
-      # request (POST /static/bust clears the cache).
-      STATIC_HOST: ${STATIC_HOST:-https://mitmedialab.github.io/doodlebot-ai-live}
     volumes:
       # Persist runtime data. Targets live under the container WORKDIR
       # (/app/server), matching the code's relative paths.
-      - ./combined:/app/server/combined
-      - ./pending:/app/server/pending
-      - ./sketches:/app/server/sketches
-      - ./presets.json:/app/server/presets.json
-      - ./v2_data:/app/server/v2_data
+      - ./data:/app/server/data
     restart: unless-stopped
